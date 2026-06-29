@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Growth Hub - เรียนรู้และเข้าใจช่วงวัยรุ่น</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-icon">🌱</span>
+            <h2>Growing...</h2>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <div id="reading-progress"></div>
+
+    <div class="floating-controls">
+        <button id="theme-toggle" title="เปลี่ยนโหมด"><i class="fas fa-moon"></i></button>
+        <button id="sound-toggle" title="เปิด/ปิดเสียง"><i class="fas fa-volume-up"></i></button>
+    </div>
+    <button id="scroll-top" title="กลับขึ้นด้านบน"><i class="fas fa-arrow-up"></i></button>
+
+    <div id="app">
+        <header id="hero" class="section">
+            <div class="hero-container">
+                <div class="timeline-visual">
+                    <div class="avatar-box">👶 <span class="label">เด็กน้อย</span></div>
+                    <div class="arrow-visual">➔</div>
+                    <div class="avatar-box">🧑‍🎤 <span class="label">วัยรุ่น</span></div>
+                </div>
+                <h1 class="hero-title">🌱 Teen Growth Hub</h1>
+                <p class="hero-subtitle">เรียนรู้ เข้าใจ และดูแลตัวเองในช่วงวัยรุ่น "จากเด็กน้อยสู่วัยรุ่นอย่างมั่นใจ"</p>
+                <a href="#summary" class="btn btn-primary" id="start-btn">📖 เริ่มเรียนรู้</a>
+            </div>
+        </header>
+
+        <section class="counters-section">
+            <div class="counter-card glass">
+                <div class="counter-num" data-target="19">10</div>
+                <p>ช่วงอายุวัยรุ่น (ปี)</p>
+            </div>
+            <div class="counter-card glass">
+                <div class="counter-num" data-target="10">0</div>
+                <p>ควรนอนหลับ (ชม./วัน)</p>
+            </div>
+            <div class="counter-card glass">
+                <div class="counter-num" data-target="60">0</div>
+                <p>ออกกำลังกาย (นาที/วัน)</p>
+            </div>
+        </section>
+
+        <section id="summary" class="section scroll-reveal">
+            <h2 class="section-title">🧍 สรุปการเปลี่ยนแปลงของวัยรุ่น</h2>
+            <div class="cards-grid">
+                
+                <div class="card-flip-container">
+                    <div class="card-flip glass">
+                        <div class="card-front">
+                            <div class="card-icon">🧍</div>
+                            <h3>การเปลี่ยนแปลงทางร่างกาย</h3>
+                            <p>แตะเพื่อดูรายละเอียด</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>ระบบร่างกาย</h3>
+                            <p>เพศชายมีกล้ามเนื้อโตขึ้น เสียงแตกหนุ่ม เพศหญิงมีหน้าอกขยาย สะโพกผาย และเริ่มมีประจำเดือน</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-interactive glass" id="brain-card">
+                    <div class="card-icon glow-effect">🧠</div>
+                    <h3>อารมณ์และจิตวิทยา</h3>
+                    <p>คลิกเพื่อเปิดดูความลับของสมอง</p>
+                </div>
+
+                <div class="card-interactive glass" id="hormone-card">
+                    <div class="card-icon spinning">❤️</div>
+                    <h3>ระบบฮอร์โมน</h3>
+                    <div class="gender-toggle">
+                        <button class="btn-toggle active" data-gender="male">ชาย</button>
+                        <button class="btn-toggle" data-gender="female">หญิง</button>
+                    </div>
+                    <div id="hormone-info" class="toggle-content">
+                        <strong>Testosterone:</strong> กระตุ้นการเติบโต ขนขึ้น เสียงแตกหนุ่ม
+                    </div>
+                </div>
+
+                <div class="card-plain glass">
+                    <div class="card-icon">👥</div>
+                    <h3>การปรับตัวทางสังคม</h3>
+                    <p>ให้ความสำคัญกับกลุ่มเพื่อน อยากเป็นตัวของตัวเอง และต้องการความเข้าใจจากครอบครัว</p>
+                </div>
+
+                <div class="card-plain glass">
+                    <div class="card-icon">💪</div>
+                    <h3>การดูแลสุขอนามัย</h3>
+                    <p>รักษาความสะอาดร่างกาย ใช้สารระงับกลิ่นกาย ทานอาหารครบ 5 หมู่ และหลีกเลี่ยงพฤติกรรมเสี่ยง</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="section scroll-reveal">
+            <h2 class="section-title">📖 ไทม์ไลน์การเติบโต (ช่วงอายุ 10-15 ปี)</h2>
+            <div class="timeline-container">
+                <div class="timeline-item glass">
+                    <div class="time-node">10-11 ปี</div>
+                    <p>เริ่มต้นก้าวสู่ช่วงเจริญเติบโต (Growth Spurt) เพศหญิงอาจเริ่มมีหน้าอกพาน</p>
+                </div>
+                <div class="timeline-item glass">
+                    <div class="time-node">12-13 ปี</div>
+                    <p>เพศชายเริ่มมีเสียงเปลี่ยน เพศหญิงส่วนใหญ่เริ่มมีประจำเดือนครั้งแรก อารมณ์แปรปรวนง่าย</p>
+                </div>
+                <div class="timeline-item glass">
+                    <div class="time-node">14-15 ปี</div>
+                    <p>รูปร่างเริ่มคงที่และเหมือนผู้ใหญ่มากขึ้น มีความคิดที่เป็นอิสระ ค้นหาเอกลักษณ์ของตนเอง</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos" class="section scroll-reveal">
+            <h2 class="section-title">🎥 วิดีโอแนะนำและแหล่งความรู้</h2>
+            <div class="video-grid">
+                <div class="video-card glass">
+                    <h4>การเปลี่ยนแปลงในวัยรุ่น</h4>
+                    <p>คำแนะนำดีๆ จาก กรมอนามัย เกี่ยวกับการปรับตัวทางกายและใจ</p>
+                    <a href="https://www.anamai.moph.go.th/" target="_blank" class="btn btn-secondary">🌐 คลังความรู้กรมอนามัย</a>
+                </div>
+                <div class="video-card glass">
+                    <h4>สุขภาพจิตวัยรุ่น</h4>
+                    <p>เข้าใจอารมณ์ รับมือความเครียด และการสร้างเสริมสุขภาวะโดย สสส.</p>
+                    <a href="https://www.thaihealth.or.th/" target="_blank" class="btn btn-secondary">🌐 แหล่งเรียนรู้ สสส.</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="myths" class="section scroll-reveal">
+            <h2 class="section-title">🟪 Myth vs Fact (เรื่องเข้าใจผิด vs ความจริง)</h2>
+            <div class="myth-container">
+                <div class="myth-box glass">
+                    <div class="myth-header">❌ สิวเกิดเพราะกินช็อกโกแลตอย่างเดียว</div>
+                    <div class="myth-body">
+                        <span class="tag-fact">✅ ความจริง:</span> สิวเกิดจากหลายปัจจัยร่วมกัน เช่น ฮอร์โมน พันธุกรรม และการดูแลผิวหน้า
+                    </div>
+                    <button class="btn-reveal">คลิกเพื่อดูความจริง</button>
+                </div>
+                <div class="myth-box glass">
+                    <div class="myth-header">❌ การเติบโตช้าคือความผิดปกติขั้นรุนแรง</div>
+                    <div class="myth-body">
+                        <span class="tag-fact">✅ ความจริง:</span> ร่างกายแต่ละคนมีนาฬิกาชีวภาพต่างกัน การเจริญเติบโตช้าหรือเร็วเป็นเรื่องเฉพาะบุคคล
+                    </div>
+                    <button class="btn-reveal">คลิกเพื่อดูความจริง</button>
+                </div>
+                <div class="myth-box glass">
+                    <div class="myth-header">❌ มีเพียงผู้ชายเท่านั้นที่มีเสียงแตก</div>
+                    <div class="myth-body">
+                        <span class="tag-fact">✅ ความจริง:</span> ผู้หญิงก็มีการเปลี่ยนแปลงของเสียงเช่นกัน แต่จะเปลี่ยนแบบนุ่มนวลไม่ชัดเท่าผู้ชาย
+                    </div>
+                    <button class="btn-reveal">คลิกเพื่อดูความจริง</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-section" class="section scroll-reveal">
+            <h2 class="section-title">🧠 แบบทดสอบเช็คความเข้าใจ</h2>
+            <div class="quiz-container glass" id="quiz-box">
+                <div id="quiz-progress">คำถามที่ 1 จาก 5</div>
+                <div id="question-text">กำลังโหลดคำถาม...</div>
+                <div id="options-container"></div>
+                <button id="next-btn" class="btn btn-primary" style="display:none;">ข้อถัดไป</button>
+            </div>
+
+            <div id="certificate" class="glass" style="display:none;">
+                <div class="cert-border">
+                    <span class="cert-badge">🏆</span>
+                    <h2>Congratulations!</h2>
+                    <p>เกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่าคุณได้ผ่านการเรียนรู้หลักสูตร</p>
+                    <h3>วัยรุ่นคุณภาพ: วัยรุ่นเรียนรู้และเข้าใจตนเอง</h3>
+                    <div class="cert-score">คะแนนที่ได้: <span id="final-score">0</span>/5 คะแนน</div>
+                    <p class="cert-footer">🌱 ให้ไว้โดยระบบอัตโนมัติ Teen Growth Hub</p>
+                </div>
+            </div>
+
+            <div class="google-form-callout glass">
+                <p>📌 ทำข้อสอบผ่าน Google Forms ของคุณครู:</p>
+                <a href="https://docs.google.com/forms/" target="_blank" class="btn btn-secondary">📝 ทำข้อสอบใน Google Forms</a>
+            </div>
+        </section>
+
+        <section id="ai-corner" class="section scroll-reveal">
+            <div class="ai-box glass">
+                <h3>🤖 AI ผู้ช่วยการเรียนรู้ (AI Corner)</h3>
+                <p>"โครงงานนี้ใช้ประโยชน์จากเทคโนโลยี AI ช่วยสืบค้น รวบรวมข้อมูล ตรวจสอบความถูกต้องของเนื้อหา สรุปประเด็นหลัก ตลอดจนช่วยออกแบบแนวคิดและโครงสร้างของเว็บไซต์ โดยผู้จัดทำได้ทำการคัดกรองและตรวจสอบความถูกต้องร่วมกับแหล่งข้อมูลอ้างอิงด้านสาธารณสุขที่น่าเชื่อถือก่อนนำมาเผยแพร่จริง"</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Teen Growth Hub โครงงานวิชาสุขศึกษาพัฒนาด้วยความตั้งใจ</p>
+        </footer>
+    </div>
+
+    <div id="brain-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h3>🧠 ความลับของสมองวัยรุ่น</h3>
+            <p>สมองส่วนหน้า (Prefrontal Cortex) ที่ควบคุมเหตุผลยังพัฒนาไม่เต็มที่ แต่สมองส่วนอารมณ์ (Amygdala) จะไวมาก ทำให้บางครั้งวัยรุ่นอาจแสดงอารมณ์รุนแรง รวดเร็ว หรือชอบความท้าทาย ซึ่งเป็นเรื่องธรรมชาติของกระบวนการเติบโตครับ!</p>
+        </div>
+    </div>
+
+    <audio id="sound-pop" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-84.wav" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
